@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop — Інтернет-магазин</title>
+
+    <link rel="stylesheet" href="https://jsdelivr.net" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://unpkg.com" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://jsdelivr.net" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>TechShop</h1>
+        <p>Інтернет-магазин техніки</p>
+        <div class="header-actions">
+            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Змінити тему">
+                <i data-lucide="moon" class="ui-icon"></i>
+                <span>Тема</span>
+            </button>
+            <button type="button" class="cart btn-cart" id="openCartBtn">
+                <i data-lucide="shopping-cart" class="ui-icon"></i>
+                <span>Кошик:</span>
+                <span class="cart-counter">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="promo-section" data-aos="fade-down">
+            <div class="section-header">
+                <h2>Хіти продажів та акції</h2>
+            </div>
+
+            <div class="swiper promo-swiper" id="promoSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide promo-card">
+                        <span class="promo-badge">-15%</span>
+                        <h3>Ноутбук Apple MacBook Pro 16</h3>
+                        <p>Потужний процесор, швидкий SSD та автономність до 18 годин.</p>
+                        <button type="button" class="btn-promo-buy" data-product-id="5">
+                            <i data-lucide="shopping-bag" class="ui-icon"></i>
+                            <span>Додати в кошик ($2499)</span>
+                        </button>
+                    </div>
+                    <div class="swiper-slide promo-card">
+                        <span class="promo-badge">ХІТ</span>
+                        <h3>Навушники Sony WH-1000XM5</h3>
+                        <p>Активне шумозаглушення ANC та до 40 годин музики без підзарядки.</p>
+                        <button type="button" class="btn-promo-buy" data-product-id="7">
+                            <i data-lucide="shopping-bag" class="ui-icon"></i>
+                            <span>Додати в кошик ($349.99)</span>
+                        </button>
+                    </div>
+                    <div class="swiper-slide promo-card">
+                        <span class="promo-badge">NEW</span>
+                        <h3>Смартфон Samsung Galaxy S24 Ultra</h3>
+                        <p>Титановий корпус, стилус S-Pen та камера 200 МП.</p>
+                        <button type="button" class="btn-promo-buy" data-product-id="6">
+                            <i data-lucide="shopping-bag" class="ui-icon"></i>
+                            <span>Додати в кошик ($1199)</span>
+                        </button>
+                    </div>
+                    <div class="swiper-slide promo-card">
+                        <span class="promo-badge">ТОП</span>
+                        <h3>Ігровий Монітор LG UltraGear 27</h3>
+                        <p>Частота оновлення 144Hz та миттєвий відгук 1мс для кіберспорту.</p>
+                        <button type="button" class="btn-promo-buy" data-product-id="8">
+                            <i data-lucide="shopping-bag" class="ui-icon"></i>
+                            <span>Додати в кошик ($299.50)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-prev" aria-label="Попередній слайд"></div>
+                <div class="swiper-button-next" aria-label="Наступний слайд"></div>
+            </div>
+        </section>
+
+        <div class="favorites-zone" id="favoritesZone" data-aos="fade-up">
+            <div class="favorites-header">
+                <i data-lucide="heart" class="ui-icon"></i>
+                <span>Перетягніть сюди товари в Улюблене</span>
+            </div>
+            <div id="favoritesList" class="favorites-list"></div>
+        </div>
+
+        <div class="search-bar" data-aos="fade-up">
+            <div class="search-input-wrapper">
+                <i data-lucide="search" class="ui-icon search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Почніть вводити назву товару...">
+            </div>
+            <button type="button" id="clearSearchBtn" class="btn-clear-search hidden">
+                <i data-lucide="trash-2" class="ui-icon"></i>
+                <span>Очистити</span>
+            </button>
+            <span id="searchResultCount" class="search-count"></span>
+        </div>
+
+        <h2>Наші товари</h2>
+        <div class="products-grid" id="products-grid"></div>
+    </main>
+
+    <footer>
+        <p>© 2026 TechShop</p>
+    </footer>
+
+    <div class="modal-overlay hidden" id="cartOverlay">
+
+
+        <div class="modal-window">
+            <div class="modal-header">
+                <h2>Ваш Кошик</h2>
+                <button type="button" class="close-btn" id="closeCartBtn" aria-label="Закрити">
+                    <i data-lucide="x" class="ui-icon"></i>
+                </button>
+            </div>
+
+            <div class="cart-items" id="cartItemsContainer">
+                <p>Кошик порожній.</p>
+            </div>
+
+            <div class="modal-footer" style="display: block;">
+                <h3 style="margin-bottom: 15px;">Разом: $<span id="cartTotalSum">0</span></h3>
+                
+                <form id="checkoutOrderForm" novalidate class="checkout-form">
+                    <div class="form-row">
+                        <label for="clientName">ПІБ покупця:</label>
+                        <input type="text" id="clientName" name="client_name" placeholder="Коваленко Олександр Сергійович" required>
+                        <span class="input-error" id="nameError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="clientPhone">Номер телефону (+380...):</label>
+                        <input type="tel" id="clientPhone" name="client_phone" placeholder="+38 (097) 123-45-67" required>
+                        <span class="input-error" id="phoneError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="clientEmail">Електронна пошта:</label>
+                        <input type="email" id="clientEmail" name="client_email" placeholder="olexandr@example.com" required>
+                        <span class="input-error" id="emailError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="deliveryCity">Місто доставки:</label>
+                        <input type="text" id="deliveryCity" name="delivery_city" placeholder="Київ" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="deliveryBranch">Номер відділення:</label>
+                        <input type="number" id="deliveryBranch" name="delivery_branch" min="1" placeholder="12">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="paymentType">Спосіб оплати:</label>
+                        <select id="paymentType" name="payment_type">
+                            <option value="card_online">Карткою онлайн</option>
+                            <option value="cash_on_delivery">Оплата при отриманні</option>
+                            <option value="apple_pay">Apple Pay</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="orderComment">Коментар до замовлення:</label>
+                        <textarea id="orderComment" name="order_comment" rows="2" placeholder="Необов'язково"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="orderPromo">Промокод (якщо є):</label>
+                        <input type="text" id="orderPromo" name="promo_code" placeholder="Введіть SALE10 для знижки 10%">
+                    </div>
+
+                    <button type="submit" id="btnPlaceOrder" class="btn-submit-order">
+                        <i data-lucide="check-circle" class="ui-icon"></i>
+                        <span>Підтвердити замовлення</span>
+                    </button>
+                </form>
+
+                <details class="dto-preview-box">
+                    <summary>Попередній перегляд DTO для бекенда (JSON)</summary>
+                    <pre id="dtoPreviewOutput" class="dto-preview-code">Оформіть замовлення, щоб побачити DTO...</pre>
+                    <button type="button" id="copyDtoBtn" class="btn-copy-dto">
+                        <i data-lucide="copy" class="ui-icon"></i>
+                        <span>Копіювати JSON DTO</span>
+                    </button>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://jsdelivr.net" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com" crossorigin="anonymous"></script>
+    <script src="https://jsdelivr.net" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com" crossorigin="anonymous"></script>
+
+    <script src="assets/scripts/orderService.js"></script>
+    <script src="assets/scripts/uiPlugins.js"></script>
+    <script src="assets/scripts/main.js"></script>
+</body>
+</html>
